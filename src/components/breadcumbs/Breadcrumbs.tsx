@@ -73,13 +73,13 @@ export const Breadcrumbs = ({
       <ol className={olClassName}>
         {breadcrumbs.map((crumb, idx) => (
           <li key={crumb.href}>
+            {idx > 0 && (
+              <span className={styles.separator} aria-hidden="true">&gt;</span>
+            )}
             {idx < breadcrumbs.length - 1 ? (
-              <>
-                <Link href={crumb.href}>{crumb.name}</Link>
-                <span> &gt; </span>
-              </>
+              <Link href={crumb.href}>{crumb.name}</Link>
             ) : (
-              <span className={styles.currentPage}>{crumb.name}</span>
+              <span aria-current="page">{crumb.name}</span>
             )}
           </li>
         ))}

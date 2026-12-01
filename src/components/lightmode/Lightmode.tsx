@@ -1,6 +1,6 @@
 "use client";
 import { TTranslate } from "@/locales/utils/useT";
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import { Select } from "../forms/Select";
 
 function getCookieValue(name: string, defaultValue: string): string {
@@ -31,6 +31,7 @@ export const Lightmode = ({
   ];
 
   const [selected, setSelected] = useState("system");
+  const selectRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
     // We intentionally call setState here to sync the initial value with the cookie,
@@ -75,8 +76,20 @@ export const Lightmode = ({
   };
 
   return (
-    <div>
+    <div
+      onPointerDown={(event) => {
+        if (
+          event.button === 0 &&
+          event.target instanceof Element &&
+          event.target.closest("label, select")
+        ) {
+          // The picker is already visible in the sticky header.
+          selectRef.current?.focus({ preventScroll: true });
+        }
+      }}
+    >
       <Select
+        ref={selectRef}
         wrapperClassName={wrapperClassName}
         className={selectClassName}
         label={`${t("lightmode.component")}:`}
