@@ -1,3 +1,17 @@
+.calenderSection,
+.current,
+.stories,
+.about {
+  overflow-wrap: anywhere;
+}
+
+.calenderSection > h2,
+.current > h2 > a,
+.stories h2 {
+  font-size: clamp(1.75rem, 1.5rem + 5vw, 4rem);
+  line-height: 1.125;
+}
+
 .calenderSection {
   padding-block-end: 5rem;
   background-color: light-dark(
@@ -26,6 +40,8 @@
   & > h2 {
     text-align: center;
     color: light-dark(var(--clr-base-green-900), var(--clr-base-green-100));
+    font-size: clamp(2rem, 1.5rem + 8vw, 6rem);
+    line-height: calc(6.5 / 6);
   }
 }
 

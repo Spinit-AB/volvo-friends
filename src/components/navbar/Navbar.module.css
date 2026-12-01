@@ -79,8 +79,10 @@
   visibility: hidden;
 }
 
-.logo {
+.logoSlot > .logo {
   color: inherit;
+  font-size: clamp(1.25rem, 0.5rem + 6dvmin, 3rem);
+  line-height: 1.2;
   text-decoration: none;
   margin-inline-end: auto;
   &:hover {
@@ -169,13 +171,6 @@
 .root:has(.burger) {
   align-items: center;
   gap: 0.5rem 1rem;
-}
-
-@media (width <= 600px) {
-  .logo {
-    font-size: clamp(1.5rem, 6vw, 3rem);
-    line-height: 1.2;
-  }
 }
 
 .mobileMenu {

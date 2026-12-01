@@ -47,6 +47,8 @@
 
   & h1 {
     margin-block: 0;
+    font-size: clamp(2.5rem, 1.5rem + 15vw, 8rem);
+    line-height: 0.8125;
   }
 }
 
@@ -73,6 +75,7 @@
   z-index: 2;
   padding-block: 2rem;
   text-align: center;
+  overflow-wrap: anywhere;
 
   animation: shape-fadeOut linear;
   animation-timeline: --main-timeline;
@@ -92,6 +95,10 @@
     margin-inline: auto;
     border-block-end: 4px solid
       var(--clr-hero-break, var(--clr-accent-blue-light));
+  }
+
+  & p {
+    hyphens: auto;
   }
 
   & ul {

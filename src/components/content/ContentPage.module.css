@@ -1,6 +1,7 @@
 .root {
   position: relative;
   isolation: isolate;
+  overflow-wrap: anywhere;
 
   /* Fill the same grid column as the content, independently of row heights. */
   &::before {
@@ -23,6 +24,10 @@
       var(--clr-neutral-800)
     );
   }
+
+  & :is(h1, h2, h3, h4, h5, h6) {
+    hyphens: auto;
+  }
 }
 
 .firstSection {
@@ -31,4 +36,14 @@
 
 .lastSection {
   padding-block-end: 4rem;
+}
+
+@media (width < 400px) {
+  .root:global(.page-container) {
+    --padding-inline: 0rem;
+  }
+
+  .firstSection {
+    padding-block-start: 1rem;
+  }
 }

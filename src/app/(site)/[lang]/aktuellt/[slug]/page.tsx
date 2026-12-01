@@ -120,60 +120,58 @@ const EventSection = ({
           <strong> {t("post.event_fully_booked")}</strong>
         </p>
       )}
-      <table className={styles.eventTable}>
-        <tbody>
-          {event.hideDateAndTime ? null : (
-            <>
-              <tr>
-                <th>{t("common.date")}</th>
-                <td>{formatDate(lang, event.date ?? "")}</td>
-              </tr>
-              <tr>
-                <th>{t("common.time")}</th>
-                <td> {formatTime(event.startTime, event.endTime)}</td>
-              </tr>
-            </>
-          )}
-          <tr>
-            <th>{t("common.place")}</th>
-            <td>{event.place}</td>
-          </tr>
-          {event.signUpEmail && (
-            <tr>
-              <th>{t("post.sign_up_email")}</th>
-              <td>
-                {event.fullyBooked ? (
-                  t("post.event_fully_booked_short")
-                ) : (
-                  <ExternalLink
-                    type="email"
-                    href={`@mailto:${event.signUpEmail}`}
-                  >
-                    {event.signUpEmail}
-                  </ExternalLink>
-                )}
-              </td>
-            </tr>
-          )}
+      <dl className={styles.eventDetails}>
+        {!event.hideDateAndTime && (
+          <>
+            <div>
+              <dt>{t("common.date")}</dt>
+              <dd>{formatDate(lang, event.date ?? "")}</dd>
+            </div>
+            <div>
+              <dt>{t("common.time")}</dt>
+              <dd>{formatTime(event.startTime, event.endTime)}</dd>
+            </div>
+          </>
+        )}
+        <div>
+          <dt>{t("common.place")}</dt>
+          <dd>{event.place}</dd>
+        </div>
+        {event.signUpEmail && (
+          <div>
+            <dt>{t("post.sign_up_email")}</dt>
+            <dd>
+              {event.fullyBooked ? (
+                t("post.event_fully_booked_short")
+              ) : (
+                <ExternalLink
+                  type="email"
+                  href={`@mailto:${event.signUpEmail}`}
+                >
+                  {event.signUpEmail}
+                </ExternalLink>
+              )}
+            </dd>
+          </div>
+        )}
 
-          {event.signUpDeadline && (
-            <tr>
-              <th>{t("post.sign_up_deadline")}</th>
-              <td>
-                {event.fullyBooked
-                  ? t("post.event_fully_booked_short")
-                  : formatDate(lang, event.signUpDeadline ?? "")}
-              </td>
-            </tr>
-          )}
-          {event.eventInfo?.map((row) => (
-            <tr key={row._key}>
-              <th>{row.key}</th>
-              <td>{row.value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        {event.signUpDeadline && (
+          <div>
+            <dt>{t("post.sign_up_deadline")}</dt>
+            <dd>
+              {event.fullyBooked
+                ? t("post.event_fully_booked_short")
+                : formatDate(lang, event.signUpDeadline ?? "")}
+            </dd>
+          </div>
+        )}
+        {event.eventInfo?.map((row) => (
+          <div key={row._key}>
+            <dt>{row.key}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
     </>
   );
 };

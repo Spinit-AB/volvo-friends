@@ -3,19 +3,22 @@
     margin: 0;
     padding: 0;
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: baseline;
+    max-inline-size: 100%;
     list-style: none;
     gap: 0.5rem;
   }
 
   li {
-    display: contents;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 }
 
-.currentPage {
-  max-width: 20ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.separator {
+  flex-shrink: 0;
 }

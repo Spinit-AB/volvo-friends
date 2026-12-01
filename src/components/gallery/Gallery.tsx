@@ -4,7 +4,7 @@ import { urlFor } from "@/sanity/lib/image";
 import { TSanityImageWithAlt } from "@/sanity/models/SanityImageWithAlt";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import styles from "./gallery.module.css";
 import { useT } from "@/locales/utils/useT";
 import GalleryModal from "./GalleryModal";
@@ -18,7 +18,7 @@ interface GalleryProps {
 const Gallery: React.FC<GalleryProps> = ({ images, postTitle, lang }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const openerRef = useRef<HTMLButtonElement>(null);
   const t = useT({ lang });
 
   if (!images || images.length === 0) return null;
@@ -35,18 +35,12 @@ const Gallery: React.FC<GalleryProps> = ({ images, postTitle, lang }) => {
         {images.map((img, idx) => (
           <button
             key={idx}
-            style={{
-              border: 0,
-              padding: 0,
-              background: "none",
-              cursor: "pointer",
-              borderRadius: 6,
-              overflow: "hidden",
-              boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
-            }}
+            className={styles.thumbnail}
             aria-label={img.alt || postTitle}
+            aria-haspopup="dialog"
             title={t("gallery.thumbnail_tooltip")}
-            onClick={() => {
+            onClick={(event) => {
+              openerRef.current = event.currentTarget;
               setSelectedIndex(idx);
               setModalOpen(true);
             }}
@@ -66,12 +60,15 @@ const Gallery: React.FC<GalleryProps> = ({ images, postTitle, lang }) => {
         <GalleryModal
           images={galleryImages}
           currentIndex={selectedIndex}
-          onClose={() => setModalOpen(false)}
+          onClose={() => {
+            setModalOpen(false);
+            openerRef.current?.focus();
+          }}
           onPrev={() => setSelectedIndex((i) => (i > 0 ? i - 1 : i))}
           onNext={() =>
             setSelectedIndex((i) => (i < galleryImages.length - 1 ? i + 1 : i))
           }
-          isMobile={isMobile}
+          t={t}
         />
       )}
     </>
