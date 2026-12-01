@@ -67,13 +67,6 @@ export default defineConfig({
           value: ({ language }: { language: string }) => ({ language }),
         },
         {
-          id: "stories-page", title: "Introduktion", schemaType: "storiesPage",
-          parameters: [{ name: "language", type: "string" }],
-          value: ({ language }: { language: string }) => ({
-            title: language === "en" ? "Pictures & Stories" : "Bilder & Berättelser",
-          }),
-        },
-        {
           id: "story-with-category",
           title: "Berättelse i kategorin",
           schemaType: "story",

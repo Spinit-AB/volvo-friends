@@ -14,7 +14,7 @@ export const structure: StructureResolver = (S) =>
                 S.list().title(`Bilder & Berättelser – ${language.title}`).items([
                   S.listItem().title("Introduktion").child(
                     S.document().schemaType("storiesPage").documentId(`storiesPage_${language.id}`)
-                      .initialValueTemplate("stories-page", { language: language.id }),
+                      .title("Introduktion"),
                   ),
                   S.listItem().title("Kategorier").child(
                     S.documentTypeList("storyCategory").title("Kategorier")

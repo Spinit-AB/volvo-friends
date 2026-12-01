@@ -23,7 +23,7 @@ export const latestStoriesQuery = defineQuery(`
   *[_type == "story" && coalesce(language, "sv") == $language && defined(slug.current)
     && category._ref in *[_type == "storyCategory" && coalesce(language, "sv") == $language
       && isActive == true && defined(slug.current)]._id]
-    | order(coalesce(publishedAt, _createdAt) desc, _id asc)[0...2]{
+    | order(coalesce(publishedAt, _createdAt) desc, _id asc)[0...3]{
       title, "slug": slug.current, listImage, "publishedAt": coalesce(publishedAt, _createdAt),
       "category": category->{title, "slug": slug.current}
     }
@@ -34,7 +34,7 @@ export async function fetchLatestStories(language: string) {
 }
 
 export const storiesOverviewQuery = defineQuery(`{
-  "page": *[_type == "storiesPage" && _id == $pageId][0]{title, introduction},
+  "page": *[_type == "storiesPage" && _id == $pageId][0]{introduction},
   "categories": *[_type == "storyCategory" && coalesce(language, "sv") == $language && defined(slug.current) && ($preview || isActive == true)]
     | order(title asc) {_id, title, "slug": slug.current, description, image, isActive}
 }`);
@@ -93,7 +93,7 @@ export async function searchStories(query: string, language: string, page = 1, p
 export async function fetchStoriesOverview(language: string) {
   const preview = (await draftMode()).isEnabled;
   const data = await sanityFetch<{
-    page: { title?: string; introduction?: TypedObject[] | string } | null;
+    page: { introduction?: TypedObject[] | string } | null;
     categories: TStoryCategory[];
   }>({ query: storiesOverviewQuery, params: { pageId: `storiesPage_${language}`, preview, language } });
   return { ...data, preview };

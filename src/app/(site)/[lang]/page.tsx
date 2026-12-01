@@ -126,23 +126,20 @@ function Home({
               </LinkButton>
             </div>
             {latestStories.length ? (
-              <section className={styles.latestStories} aria-labelledby="latest-stories-title">
-                <h3 id="latest-stories-title">{t("stories.latest_stories")}</h3>
-                <ul>
-                  {latestStories.map((story) => (
-                    <li key={`${story.category.slug}/${story.slug}`}>
-                      <Link className={styles.latestStory}
-                        href={`${to(paths.stories)}/${encodeURIComponent(stegaClean(story.category.slug))}/${encodeURIComponent(stegaClean(story.slug))}`}>
-                        <StoryImage image={story.listImage} className={styles.latestStoryImage} />
-                        <div className={styles.latestStoryText}>
-                          <h4>{story.title}</h4>
-                          <span>{story.category.title} · <time dateTime={stegaClean(story.publishedAt)}>{formatDate(lang, stegaClean(story.publishedAt))}</time></span>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <ul className={styles.latestStories} role="list" aria-label={t("stories.latest_stories")}>
+                {latestStories.map((story) => (
+                  <li key={`${story.category.slug}/${story.slug}`}>
+                    <Link className={styles.latestStory}
+                      href={`${to(paths.stories)}/${encodeURIComponent(stegaClean(story.category.slug))}/${encodeURIComponent(stegaClean(story.slug))}`}>
+                      <StoryImage image={story.listImage} className={styles.latestStoryImage} />
+                      <div className={styles.latestStoryText}>
+                        <h3>{story.title}</h3>
+                        <span>{story.category.title} · <time dateTime={stegaClean(story.publishedAt)}>{formatDate(lang, stegaClean(story.publishedAt))}</time></span>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             ) : null}
           </div>
         </section>
