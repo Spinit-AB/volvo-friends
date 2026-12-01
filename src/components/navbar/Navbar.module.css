@@ -2,6 +2,7 @@
   --animation-speed: 600ms;
   z-index: 1;
   padding-inline: var(--gutter);
+  padding-inline-end: calc(var(--gutter) + var(--missing-scrollbar-width, 0px));
   padding-block: 0.5rem;
   background-color: light-dark(var(--clr-neutral-100), var(--clr-neutral-900));
   color: light-dark(var(--clr-neutral-800), var(--clr-neutral-200));
