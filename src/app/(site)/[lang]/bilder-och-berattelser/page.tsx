@@ -21,7 +21,7 @@ export default async function StoriesOverview({ params }: {
   return (
     <>
       <LocalePageRedirects lang={lang} canonicalSlug={slug} segmentIndex={1} />
-      <StoriesHeader title={page?.title || t("stories.page_title", lang)} lang={lang} />
+      <StoriesHeader title={t("stories.page_title", lang)} lang={lang} />
       <StoriesContent surface="plain">
           {page?.introduction ? (
             <div className={styles.introduction} role="region" aria-label={t("stories.introduction", lang)}>
@@ -55,8 +55,6 @@ export default async function StoriesOverview({ params }: {
 export async function generateMetadata({ params }: {
   params: Promise<{ lang?: string | string[];  }>;
 }): Promise<Metadata> {
-  const route = await params;
-  const lang = getLang(route.lang);
-  const { page } = await fetchStoriesOverview(lang);
-  return { title: stegaClean(page?.title) || t("stories.page_title", lang) };
+  const lang = getLang((await params).lang);
+  return { title: t("stories.page_title", lang) };
 }

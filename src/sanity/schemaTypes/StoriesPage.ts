@@ -10,7 +10,8 @@ export default defineType({
       name: "title",
       title: "Rubrik",
       type: "string",
-      validation: (Rule) => Rule.required(),
+      hidden: true,
+      readOnly: true,
     }),
     defineField({
       name: "introduction",

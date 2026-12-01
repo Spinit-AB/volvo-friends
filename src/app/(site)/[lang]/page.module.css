@@ -103,30 +103,24 @@
   @media (width > 1200px) {
     &:has(.latestStories) {
       grid-template-columns: 1fr 1fr;
+
+      & h2 {
+        margin-block-start: -0.9rem;
+      }
     }
   }
 }
 
 .latestStories {
+  display: grid;
+  gap: 0.5rem;
   min-width: 0;
   width: 100%;
   max-width: 32rem;
-  margin-inline: auto;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
   text-align: left;
-
-  & h3 {
-    margin: 0 0 0.75rem;
-    font-size: 1.125rem;
-    color: var(--clr-neutral-100);
-  }
-
-  & ul {
-    display: grid;
-    gap: 0.75rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
 }
 
 .latestStory {
@@ -142,7 +136,7 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 
-  &:hover h4 {
+  &:hover h3 {
     text-decoration: underline;
   }
 
@@ -155,8 +149,10 @@
 .latestStory .latestStoryImage {
   position: relative;
   align-self: stretch;
+  flex-basis: 4.25rem;
+  width: 4.25rem;
   height: auto;
-  min-height: 96px;
+  min-height: 4.25rem;
   border-radius: 0;
 
   & img {
@@ -170,19 +166,20 @@
 
 .latestStoryText {
   min-width: 0;
-  padding: 1rem;
+  padding: 0.375rem 0.875rem;
 
-  & h4 {
-    margin: 0 0 0.25rem;
+  & h3 {
+    margin: 0 0 0.125rem;
     font: inherit;
     font-size: 1.125rem;
-    line-height: 1.5;
+    line-height: 1.25;
     font-weight: bold;
     color: var(--clr-cta);
   }
 
   & > span {
     display: block;
+    font-size: 0.9375rem;
   }
 }
 
