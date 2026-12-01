@@ -9,6 +9,7 @@ import { Lightmode } from "../lightmode/Lightmode";
 import NavLink from "../link/NavLink";
 import { BurgerWrapper } from "./BurgerWrapper";
 import styles from "./Navbar.module.css";
+import { useScrollbarCompensation } from "./useScrollbarCompensation";
 
 export const Navbar = ({
   params,
@@ -19,6 +20,7 @@ export const Navbar = ({
 }) => {
   const t = useT(params);
   const to = useLinkWithLang(params);
+  const navRef = useScrollbarCompensation();
   const [menuOpen, setMenuOpen] = useState(false);
   const handleNavLinkClick = () => setMenuOpen(false);
 
@@ -28,7 +30,7 @@ export const Navbar = ({
       : params.lang || "sv";
   const paths = getPathsByLang(lang);
   return (
-    <nav className={styles.root} id="site-nav">
+    <nav ref={navRef} className={styles.root} id="site-nav">
       <div className={styles.logoSlot}>
         <a className={styles.skipLink} href="#main-content">{t("common.skip_to_content")}</a>
         <Link
