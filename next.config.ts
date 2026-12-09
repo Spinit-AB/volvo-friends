@@ -9,19 +9,21 @@ const nextConfig: NextConfig = {
     const sections = Object.keys(english) as (keyof typeof english)[];
 
     return [
-      {
-        source: `/en/${english.stories}/search`,
+      ...[english.stories, swedish.stories].map((slug) => ({
+        source: `/en/${slug}/:search(search|sok)`,
         destination: `/sv/${swedish.stories}/sok`,
         permanent: false,
-      },
-      ...sections.map((section) => ({
-        source: `/en/${english[section]}/:path*`,
-        destination: `/sv/${swedish[section]}/:path*`,
-        permanent: false,
       })),
+      ...sections.flatMap((section) =>
+        [english[section], swedish[section]].map((slug) => ({
+          source: `/en/${slug}/:path*`,
+          destination: `/sv/${swedish[section]}`,
+          permanent: false,
+        })),
+      ),
       {
         source: "/en/:path*",
-        destination: "/sv/:path*",
+        destination: "/sv",
         permanent: false,
       },
     ];

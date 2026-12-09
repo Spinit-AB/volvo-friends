@@ -192,7 +192,7 @@ export async function fetchPosts({
 }
 
 // Fetch a single post by slug
-export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {
+export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug && coalesce(language, "sv") == $language][0] {
   _id,
   "_createdAt": coalesce(publishedAtOverride, _createdAt),
   _updatedAt,
@@ -218,10 +218,10 @@ export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][
   color
 }`;
 
-export async function fetchPostBySlug(slug: string) {
+export async function fetchPostBySlug(slug: string, language: string) {
   return await sanityFetch<TPost | null>({
     query: postBySlugQuery,
-    params: { slug },
+    params: { slug, language },
   });
 }
 
