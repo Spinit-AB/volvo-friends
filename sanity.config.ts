@@ -21,7 +21,7 @@ import { presentationTool } from "sanity/presentation";
 import { apiVersion, dataset, projectId } from "./src/sanity/env";
 
 import { schema } from "./src/sanity/schemaTypes";
-import { structure } from "./src/sanity/structure";
+import { localizedSingletons, structure } from "./src/sanity/structure";
 import { i18n } from "./languages";
 
 const myCustomOverrides = defineLocaleResourceBundle({
@@ -56,6 +56,13 @@ export default defineConfig({
 
       return [
         ...prevFiltered,
+        ...localizedSingletons.map(({ schemaType, title }) => ({
+          id: `${schemaType}-language`,
+          title,
+          schemaType,
+          parameters: [{ name: "language", type: "string" }],
+          value: ({ language }: { language: string }) => ({ language }),
+        })),
         {
           id: "story-category", title: "Kategori", schemaType: "storyCategory",
           parameters: [{ name: "language", type: "string" }],
@@ -115,6 +122,7 @@ export default defineConfig({
       supportedLanguages: i18n.languages,
       schemaTypes: ["post"],
       languageField: "language",
+      metadataOmnisearchVisibility: false,
     }),
     languageFilter({
       supportedLanguages: i18n.languages,

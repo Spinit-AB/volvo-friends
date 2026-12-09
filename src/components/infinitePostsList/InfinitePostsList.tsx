@@ -1,6 +1,6 @@
 "use client";
-import { t } from "@/locales/translate";
 import { useLinkWithLang } from "@/locales/utils/useLinkWithLang";
+import { useT } from "@/locales/utils/useT";
 import { urlFor } from "@/sanity/lib/image";
 import { TPostPreview } from "@/sanity/models/TPost";
 import { POSTS_PER_FETCH } from "@/utils/constants";
@@ -23,6 +23,7 @@ export default function InfinitePostsList({
   postsPageSlug: string;
 }) {
   const to = useLinkWithLang({ lang });
+  const t = useT({ lang });
   const [posts, setPosts] = useState<TPostPreview[]>(initialPosts);
   const [loading, setLoading] = useState(false);
 

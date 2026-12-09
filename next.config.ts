@@ -1,6 +1,31 @@
 import type { NextConfig } from "next";
+import { getPathsByLang } from "./locales/pageSlugUtils";
 
 const nextConfig: NextConfig = {
+  redirects() {
+    // Redirect English URLs until the English site is ready to launch.
+    const english = getPathsByLang("en");
+    const swedish = getPathsByLang("sv");
+    const sections = Object.keys(english) as (keyof typeof english)[];
+
+    return [
+      {
+        source: `/en/${english.stories}/search`,
+        destination: `/sv/${swedish.stories}/sok`,
+        permanent: false,
+      },
+      ...sections.map((section) => ({
+        source: `/en/${english[section]}/:path*`,
+        destination: `/sv/${swedish[section]}/:path*`,
+        permanent: false,
+      })),
+      {
+        source: "/en/:path*",
+        destination: "/sv/:path*",
+        permanent: false,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

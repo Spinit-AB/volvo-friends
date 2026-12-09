@@ -8,7 +8,7 @@ import {
   type QueryParams,
 } from "next-sanity";
 import { draftMode } from "next/headers";
-import { i18n } from "../../../languages";
+import { getLocalizedDocumentId, i18n } from "../../../languages";
 import { apiVersion, dataset, projectId } from "../env";
 import {
   TAboutPage,
@@ -225,7 +225,8 @@ export async function fetchPostBySlug(slug: string) {
   });
 }
 
-const footerQuery = `*[_type == "footer"][0]{
+const footerQuery = groq`*[_type == "footer" && _id in [$id, $fallbackId]]
+  | order((_id == $id) desc)[0]{
   documents[]{
     _key,
     asset->{_id, url},
@@ -241,9 +242,13 @@ const footerQuery = `*[_type == "footer"][0]{
   }
 }`;
 
-export async function fetchFooter() {
+export async function fetchFooter(language = "sv") {
   return await sanityFetch<TFooter | null>({
     query: footerQuery,
+    params: {
+      id: getLocalizedDocumentId("footer", language),
+      fallbackId: getLocalizedDocumentId("footer", "sv"),
+    },
     revalidate: 60,
   });
 }
@@ -257,7 +262,7 @@ export async function fetchAboutPage({
   const implementedLanguages = i18n.languages.map((l) => l.id);
   if (!implementedLanguages.includes(language)) return null;
 
-  const id = `aboutPage_${language}`;
+  const id = getLocalizedDocumentId("aboutPage", language);
   return await sanityFetch<TAboutPage | null>({
     query: aboutPageQuery,
     params: { id },
@@ -273,7 +278,7 @@ export async function fetchBecomeMemberPage({
   const implementedLanguages = i18n.languages.map((l) => l.id);
 
   if (!implementedLanguages.includes(language)) return null;
-  const id = `becomeMemberPage_${language}`;
+  const id = getLocalizedDocumentId("becomeMemberPage", language);
 
   return await sanityFetch<TBecomeMemberPage | null>({
     query: becomeMemberPageQuery,
@@ -287,7 +292,7 @@ export const contactPageQuery = groq`*[_type == "contactForm" && _id == $id][0]{
 export async function fetchContactPage(
   language: string,
 ): Promise<TContactPage | null> {
-  const id = `contactForm_${language}`;
+  const id = getLocalizedDocumentId("contactForm", language);
   return sanityFetch<TContactPage | null>({
     query: contactPageQuery,
     params: { id },
