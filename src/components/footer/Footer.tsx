@@ -10,7 +10,7 @@ import { ExternalLink } from "../link/ExternalLink";
 export const Footer = async (props: {
   params: { lang?: string | string[] };
 }) => {
-  const footer = await fetchFooter();
+  const footer = await fetchFooter(getLang(props.params.lang));
   return <FetchedFooter {...props} footer={footer} />;
 };
 

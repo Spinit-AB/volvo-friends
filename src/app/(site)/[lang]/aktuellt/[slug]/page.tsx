@@ -25,7 +25,7 @@ const Post = async (props: {
 
   const lang = getLang(params.lang);
   const canonicalSlug = getPathsByLang(lang).current;
-  const post = await fetchPostBySlug(params.slug);
+  const post = await fetchPostBySlug(params.slug, lang);
 
   return (
     <>
@@ -199,6 +199,6 @@ export async function generateMetadata({ params }: {
 }): Promise<Metadata> {
   const route = await params;
   const lang = getLang(route.lang);
-  const post = await fetchPostBySlug(route.slug);
+  const post = await fetchPostBySlug(route.slug, lang);
   return { title: stegaClean(post?.title) || t("post.page_title", lang) };
 }

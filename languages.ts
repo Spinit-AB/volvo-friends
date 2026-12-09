@@ -1,15 +1,20 @@
-const languages = [
-  { id: "sv", title: "Swedish", isDefault: true },
-  //   { id: "en", title: "English" },
+// Add languages here when editors are ready to maintain those versions.
+export const editorLanguages = [
+  { id: "sv", title: "Svenska", isDefault: true },
+  // { id: "en", title: "English" },
 ];
 
-const base = languages.find((item) => item.isDefault)?.id || languages[0].id;
+export function getLocalizedDocumentId(schemaType: string, language: string) {
+  return schemaType === "footer" && language === "sv" ? "footer" : `${schemaType}_${language}`;
+}
+
+const base = editorLanguages.find((item) => item.isDefault)?.id || editorLanguages[0].id;
 const i18n = {
-  languages,
+  languages: editorLanguages,
   base,
 };
 
-const googleTranslateLanguages = languages.map(({ id, title }) => ({
+const googleTranslateLanguages = editorLanguages.map(({ id, title }) => ({
   id,
   title,
 }));

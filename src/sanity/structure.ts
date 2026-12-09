@@ -1,4 +1,12 @@
 import type { StructureResolver } from "sanity/structure";
+import { editorLanguages, getLocalizedDocumentId } from "../../languages";
+
+export const localizedSingletons = [
+  { schemaType: "footer", title: "Sidfot" },
+  { schemaType: "contactForm", title: "Kontakt" },
+  { schemaType: "aboutPage", title: "Om oss" },
+  { schemaType: "becomeMemberPage", title: "Bli medlem" },
+];
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 export const structure: StructureResolver = (S) =>
@@ -9,7 +17,7 @@ export const structure: StructureResolver = (S) =>
         .title("Bilder & Berättelser")
         .child(
           S.list().title("Bilder & Berättelser språk").items(
-            [{ id: "sv", title: "Svenska" }, { id: "en", title: "English" }].map((language) =>
+            editorLanguages.map((language) =>
               S.listItem().id(`stories-${language.id}`).title(language.title).child(
                 S.list().title(`Bilder & Berättelser – ${language.title}`).items([
                   S.listItem().title("Introduktion").child(
@@ -52,94 +60,31 @@ export const structure: StructureResolver = (S) =>
             ),
           ),
         ),
-      S.listItem()
-        .title("Sidfot")
-        .child(
+      ...localizedSingletons.map(({ schemaType, title }) =>
+        S.listItem().title(title).child(
           S.list()
-            .title("Sidfot språk")
-            .items([
+            .title(`${title} språk`)
+            .items(editorLanguages.map((language) =>
               S.listItem()
-                .title("Svenska")
-                .child(S.document().schemaType("footer").documentId("footer")),
-              // S.listItem()
-              //   .title("English")
-              //   .child(
-              //     S.document()
-              //       .schemaType("footer")
-              //       .documentId("footer_en"),
-              //   ),
-            ]),
-        ),
-      S.listItem()
-        .title("Kontakt")
-        .child(
-          S.list()
-            .title("Kontakt språk")
-            .items([
-              S.listItem()
-                .title("Svenska")
+                .title(language.title)
                 .child(
                   S.document()
-                    .schemaType("contactForm")
-                    .documentId("contactForm_sv"),
+                    .schemaType(schemaType)
+                    .documentId(getLocalizedDocumentId(schemaType, language.id))
+                    .initialValueTemplate(`${schemaType}-language`, { language: language.id }),
                 ),
-              S.listItem()
-                .title("English")
-                .child(
-                  S.document()
-                    .schemaType("contactForm")
-                    .documentId("contactForm_en"),
-                ),
-            ]),
+            )),
         ),
-      S.listItem()
-        .title("Om oss")
-        .child(
-          S.list()
-            .title("Om oss språk")
-            .items([
-              S.listItem()
-                .title("Svenska")
-                .child(
-                  S.document()
-                    .schemaType("aboutPage")
-                    .documentId("aboutPage_sv"),
-                ),
-              // S.listItem()
-              //   .title("English")
-              //   .child(
-              //     S.document()
-              //       .schemaType("aboutPage")
-              //       .documentId("aboutPage_en"),
-              //   ),
-            ]),
-        ),
-      S.listItem()
-        .title("Bli medlem")
-        .child(
-          S.list()
-            .title("Bli medlem språk")
-            .items([
-              S.listItem()
-                .title("Svenska")
-                .child(
-                  S.document()
-                    .schemaType("becomeMemberPage")
-                    .documentId("becomeMemberPage_sv"),
-                ),
-              // S.listItem()
-              //   .title("English")
-              //   .child(
-              //     S.document()
-              //       .schemaType("becomeMemberPage")
-              //       .documentId("becomeMemberPage_en"),
-              //   ),
-            ]),
-        ),
-      // Add all other document types except 'footer', 'aboutPage', 'becomeMemberPage', 'contactForm', 'contactFormConfig'
+      ),
       ...S.documentTypeListItems().filter(
         (item) =>
-          !["footer", "aboutPage", "becomeMemberPage", "contactForm", "storiesPage", "storyCategory", "story"].includes(
+          ![
+            ...localizedSingletons.map(({ schemaType }) => schemaType),
+            "storiesPage",
+            "storyCategory",
+            "story",
+            "translation.metadata",
+          ].includes(
             item.getId() || "",
           ),
       ),
