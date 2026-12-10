@@ -36,6 +36,10 @@
 
   display: grid;
 
+  &:global(.page-container) {
+    align-content: center;
+  }
+
   & > * {
     grid-area: 1/1;
   }
