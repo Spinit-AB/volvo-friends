@@ -1,6 +1,6 @@
 import "server-only";
 import { draftMode } from "next/headers";
-import { defineQuery } from "next-sanity";
+import { defineQuery, stegaClean } from "next-sanity";
 import { sanityFetch } from "./queries";
 import { cache } from "react";
 import type { TypedObject } from "sanity";
@@ -36,7 +36,7 @@ export async function fetchLatestStories(language: string) {
 export const storiesOverviewQuery = defineQuery(`{
   "page": *[_type == "storiesPage" && _id == $pageId][0]{introduction},
   "categories": *[_type == "storyCategory" && coalesce(language, "sv") == $language && defined(slug.current) && ($preview || isActive == true)]
-    | order(title asc) {_id, title, "slug": slug.current, description, image, isActive}
+    {_id, title, "slug": slug.current, description, image, isActive, sortOrder}
 }`);
 
 export const storyCategoryQuery = defineQuery(`
@@ -94,9 +94,19 @@ export async function fetchStoriesOverview(language: string) {
   const preview = (await draftMode()).isEnabled;
   const data = await sanityFetch<{
     page: { introduction?: TypedObject[] | string } | null;
-    categories: TStoryCategory[];
+    categories: (TStoryCategory & { sortOrder: number | null })[];
   }>({ query: storiesOverviewQuery, params: { pageId: `storiesPage_${language}`, preview, language } });
-  return { ...data, preview };
+
+  const collator = new Intl.Collator(language, { sensitivity: "base" });
+  const categories = data.categories.toSorted((a, b) => {
+    const aOrder = a.sortOrder ?? Infinity;
+    const bOrder = b.sortOrder ?? Infinity;
+    if (aOrder !== bOrder) return aOrder - bOrder;
+
+    return collator.compare(stegaClean(a.title), stegaClean(b.title));
+  });
+
+  return { ...data, categories, preview };
 }
 
 export async function fetchStoryCategory(slug: string, language: string, page = 1, pageSize = 20) {

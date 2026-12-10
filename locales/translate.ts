@@ -7,13 +7,16 @@ const translations: Record<string, TranslationDict> = { sv, en };
 
 export type Locale = keyof typeof translations;
 
+export function isSupportedLocale(locale: string): boolean {
+  return Object.hasOwn(translations, locale);
+}
+
 export function t(
   key: string,
   locale: string = "sv",
   values?: Record<string, string | number>
 ): string {
-  const availableLocales = Object.keys(translations);
-  const selectedLocale = availableLocales.includes(locale) ? locale : "sv";
+  const selectedLocale = isSupportedLocale(locale) ? locale : "sv";
   let translated =
     translations[selectedLocale][key] || translations["sv"][key] || key;
   if (values) {

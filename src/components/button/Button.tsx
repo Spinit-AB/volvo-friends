@@ -18,7 +18,7 @@ export type TButton = {
       color: "black";
       forcePalette?: "dark";
     }
-  | { color: "neutral"; forcePalette?: undefined }
+  | { color: "neutral" | "pale-blue"; forcePalette?: undefined }
 );
 
 export const Button = ({

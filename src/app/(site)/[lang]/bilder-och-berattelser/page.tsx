@@ -2,10 +2,11 @@ import { StoriesHeader, StoriesContent } from "@/components/stories/StoriesLayou
 import styles from "@/components/stories/StoryList.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { StoryImage } from "@/components/stories/StoryImage";
 import { LocalePageRedirects } from "@/locales/LocalePageRedirects";
 import { getPathsByLang } from "@/locales/pageSlugUtils";
-import { t } from "@/locales/translate";
+import { isSupportedLocale, t } from "@/locales/translate";
 import { getLang } from "@/locales/utils/useLang";
 import { fetchStoriesOverview } from "@/sanity/lib/stories";
 import { stegaClean } from "next-sanity";
@@ -15,6 +16,8 @@ export default async function StoriesOverview({ params }: {
   params: Promise<{ lang?: string | string[] }>;
 }) {
   const lang = getLang((await params).lang);
+  if (!isSupportedLocale(lang)) notFound();
+
   const { page, categories, preview } = await fetchStoriesOverview(lang);
   const slug = getPathsByLang(lang).stories;
 
