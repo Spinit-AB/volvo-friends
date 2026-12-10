@@ -23,7 +23,7 @@ const ContactPage = async (props: {
       <div className="footer-theme-green" />
       <LocalePageRedirects lang={lang} canonicalSlug={canonicalSlug} />
       <Header title={data?.title || t("contact.page_title", lang)} color="green" />
-      <div className={`page-container green ${styles.root} ${contactStyles.links}`}>
+      <div className={`page-container green ${styles.root} ${styles.sections} ${contactStyles.links}`}>
         {data?.preamble ? (
           <div className={`breakout page-container ${styles.firstSection} ${!data.sections?.length ? styles.lastSection : ""}`}>
             <p>{data.preamble}</p>

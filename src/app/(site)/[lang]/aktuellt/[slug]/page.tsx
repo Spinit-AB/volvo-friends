@@ -13,6 +13,7 @@ import { TTranslate, useT } from "@/locales/utils/useT";
 import { getLang, useLang } from "@/locales/utils/useLang";
 import Image from "next/image";
 import styles from "./page.module.css";
+import contentStyles from "@/components/content/ContentPage.module.css";
 import { formatDate } from "@/utils/functions";
 import { useFormattedTime } from "@/locales/utils/useFormattedTime";
 import { ExternalLink } from "@/components/link/ExternalLink";
@@ -92,7 +93,11 @@ export const PostArticle = ({
           {post.event?.startTime && (
             <EventSection t={t} event={post.event} lang={lang} />
           )}
-          {post.body && <PortableTextWrapper lang={lang} value={post.body} />}
+          {post.body && (
+            <div className={contentStyles.prose}>
+              <PortableTextWrapper lang={lang} value={post.body} />
+            </div>
+          )}
 
           {post.gallery && post.gallery.length > 0 && (
             <Gallery images={post.gallery} postTitle={post.title} lang={lang} />

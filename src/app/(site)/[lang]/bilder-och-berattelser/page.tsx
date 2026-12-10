@@ -1,5 +1,6 @@
 import { StoriesHeader, StoriesContent } from "@/components/stories/StoriesLayout";
 import styles from "@/components/stories/StoryList.module.css";
+import contentStyles from "@/components/content/ContentPage.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +28,7 @@ export default async function StoriesOverview({ params }: {
       <StoriesHeader title={t("stories.page_title", lang)} lang={lang} />
       <StoriesContent surface="plain">
           {page?.introduction ? (
-            <div className={styles.introduction} role="region" aria-label={t("stories.introduction", lang)}>
+            <div className={`${styles.introduction} ${contentStyles.prose}`} role="region" aria-label={t("stories.introduction", lang)}>
               {typeof page.introduction === "string"
                 ? <p>{page.introduction}</p>
                 : <PortableTextWrapper value={page.introduction} lang={lang} />}

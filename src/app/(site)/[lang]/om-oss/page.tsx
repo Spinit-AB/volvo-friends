@@ -37,7 +37,7 @@ export const AwaitedAbout = ({
       <div className={`footer-theme-${color}`} />
       <LocalePageRedirects lang={lang} canonicalSlug={canonicalSlug} />
       <Header title={t("about.title")} color={color} />
-      <div className={`page-container ${color} ${styles.root}`}>
+      <div className={`page-container ${color} ${styles.root} ${styles.sections}`}>
         {data?.preamble ? (
           <div className={`breakout page-container ${styles.firstSection}`}>
             <p>{data.preamble}</p>

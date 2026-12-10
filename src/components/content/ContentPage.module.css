@@ -30,6 +30,21 @@
   }
 }
 
+.sections > * + * {
+  margin-block-start: 2rem;
+}
+
+.sections > *,
+.prose {
+  & > * {
+    margin-block: 0;
+  }
+
+  & > * + * {
+    margin-block-start: 0.75rem;
+  }
+}
+
 .firstSection {
   padding-block-start: 4rem;
 }

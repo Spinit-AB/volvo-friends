@@ -13,14 +13,6 @@
   margin-block-start: 0.5rem;
 }
 
-.text > :first-child {
-  margin-block-start: 0;
-}
-
-.text > :last-child {
-  margin-block-end: 0;
-}
-
 .video iframe {
   display: block;
   width: 100%;

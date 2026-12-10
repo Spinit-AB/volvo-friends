@@ -46,7 +46,7 @@ export const AwaitedBecomeMember = ({
 
       <LocalePageRedirects lang={lang} canonicalSlug={canonicalSlug} />
       <Header title={t("member.page_title")} color={color} />
-      <div className={`page-container ${color} ${styles.root}`}>
+      <div className={`page-container ${color} ${styles.root} ${styles.sections}`}>
         {data?.preamble ? (
           <div className={`breakout page-container ${styles.firstSection}`}>
             <p>{data.preamble}</p>

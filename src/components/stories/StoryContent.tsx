@@ -4,6 +4,7 @@ import type { StoryContentBlock } from "@/sanity/models/TStory";
 import { youtubeVideoId } from "@/utils/youtube";
 import { PortableTextWrapper } from "../PortableTextWrapper";
 import styles from "./StoryContent.module.css";
+import contentStyles from "../content/ContentPage.module.css";
 
 export function StoryContent({ blocks, legacyContent, lang }: {
   blocks?: StoryContentBlock[];
@@ -11,13 +12,19 @@ export function StoryContent({ blocks, legacyContent, lang }: {
   lang: string;
 }) {
   // Published stories keep rendering before their data is converted.
-  if (!Array.isArray(blocks)) return <PortableTextWrapper lang={lang} value={legacyContent || []} />;
+  if (!Array.isArray(blocks)) {
+    return (
+      <div className={contentStyles.prose}>
+        <PortableTextWrapper lang={lang} value={legacyContent || []} />
+      </div>
+    );
+  }
   return (
     <div className={styles.blocks}>
       {blocks.map((block) => {
         switch (block._type) {
           case "storyText":
-            return <div className={styles.text} key={block._key}>
+            return <div className={contentStyles.prose} key={block._key}>
               <PortableTextWrapper lang={lang} value={block.text || []} />
             </div>;
           case "storyImage":
