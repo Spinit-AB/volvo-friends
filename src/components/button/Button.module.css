@@ -219,6 +219,11 @@
   }
 }
 
+.pale-blue {
+  --clr-btn-bg: var(--clr-base-blue-100);
+  --clr-btn-fg: var(--clr-neutral-900);
+}
+
 .base-green {
   --clr-btn-fg: light-dark(var(--clr-neutral-100), var(--clr-neutral-900));
   --clr-btn-bg: light-dark(

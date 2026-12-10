@@ -75,9 +75,8 @@ function Home({
           {
             href: to(showStories ? paths.stories : paths.about),
             text: t(showStories ? "stories.page_title" : "about.page_title"),
-            color: "red",
-            variant: "ghost",
-            forcePalette: "light",
+            color: "pale-blue",
+            variant: "filled",
           },
         ]}
         color={"blue"}

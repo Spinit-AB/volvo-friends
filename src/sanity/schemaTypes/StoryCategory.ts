@@ -21,6 +21,13 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "sortOrder",
+      title: "Sorteringsordning",
+      type: "number",
+      description: "Ange ett heltal från 1 och uppåt. Kategorier med nummer visas först, med lägsta nummer först. Kategorier med samma nummer och kategorier utan nummer sorteras alfabetiskt inom respektive grupp.",
+      validation: (Rule) => Rule.integer().min(1),
+    }),
+    defineField({
       name: "slug",
       title: "Sidans adress",
       type: "slug",
